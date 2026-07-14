@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:wininony/core/theme/app_button.dart';
 import 'package:wininony/core/theme/app_colors.dart';
 import 'package:wininony/core/theme/app_text_style.dart';
+import 'package:wininony/presentation/auth/login_screen.dart';
 
 //Clase VentanaBienvenida
-class VentanaBienvenida extends StatelessWidget {
+class WelcomeWindow extends StatelessWidget {
   //Constructor
-  const VentanaBienvenida({super.key});
+  const WelcomeWindow({super.key});
 
   @override
   //Construcción de la interfaz de usuario
@@ -108,6 +109,10 @@ class VentanaBienvenida extends StatelessWidget {
                     text: 'Iniciar Sesión',
                     onPressed: () {
                       print('Presiona >Iniciar Sesión');
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => LoginScreen()),
+                      );
                     },
                   ),
 
