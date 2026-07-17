@@ -1,5 +1,9 @@
 // Importaciones
+
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:wininony/core/firebase/firestore_service.dart';
 import 'package:wininony/core/theme/app_button.dart';
 import 'package:wininony/core/theme/app_text_style.dart';
 import '../../core/theme/app_colors.dart';
@@ -16,9 +20,7 @@ class LoginScreen extends StatefulWidget {
 
 // Estado de la pantalla de inicio de sesión
 class _LoginScreenState extends State<LoginScreen> {
-  // ============================
-  // VARIABLES
-  // ============================
+  // Variables
 
   final _formKey = GlobalKey<FormState>();
 
@@ -28,9 +30,25 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _obscurePassword = true;
   bool _isLoading = false;
 
-  // ============================
-  // MÉTODOS
-  // ============================
+  // Métodos
+
+  Future<void> testFirestore() async {
+    try {
+      print('Iniciando prueba Firestore...');
+
+      final firestoreService = FirestoreService();
+
+      final user = await firestoreService.getDocument(
+        'users',
+        'SewLbPgn4oWv4qXyJNs7ZmagyGz1',
+      );
+
+      print('Documento existe: ${user.exists}');
+      print('Datos: ${user.data()}');
+    } catch (e) {
+      print('Error Firestore: $e');
+    }
+  }
 
   // Método para simular inicio de sesión
   void _login() {
@@ -53,6 +71,8 @@ class _LoginScreenState extends State<LoginScreen> {
       _showSnackbar('Inicio de sesión exitoso', Colors.green);
     });
   }
+
+  //Prueba conexión
 
   // Método para mostrar mensajes emergentes
   void _showSnackbar(String mensaje, Color color) {
@@ -135,12 +155,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           const Text(
                             'WININONY',
                             textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Color.fromARGB(255, 49, 49, 49),
-                              fontSize: 30,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 1.2,
-                            ),
+                            style: AppTextStyle.textTitle,
                           ),
 
                           const SizedBox(height: 8),
@@ -149,10 +164,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           const Text(
                             'Sistema de Administración Educativa',
                             textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Color.fromARGB(179, 48, 46, 46),
-                              fontSize: 14,
-                            ),
+                            style: AppTextStyle.textSubtitle,
                           ),
                         ],
                       ),
@@ -268,7 +280,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           // Botón ingresar
                           _isLoading
                               ? const Center(child: CircularProgressIndicator())
-                              : AppButton(text: 'Ingresar', onPressed: _login),
+                              : AppButton(
+                                  text: 'Ingresar',
+                                  onPressed: testFirestore,
+                                ),
                         ],
                       ),
                     ),
